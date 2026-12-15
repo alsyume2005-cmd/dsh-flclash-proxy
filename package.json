@@ -1,6 +1,6 @@
 {
   "name": "flclash-proxy",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "description": "DSH plugin: automatically launch FlClash and enable the Windows system proxy when overseas sites are needed — headless mihomo-core takeover via the FlClash helper service",
