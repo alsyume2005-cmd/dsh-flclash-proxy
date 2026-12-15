@@ -21,7 +21,7 @@ DSH 宿主插件。当会话需要访问外网（google、github、X、youtube�
    （仓库 HEAD 的 `core.init`/`config.setup`/`listener.start` 在已装核心上回 "unknown method"。）
 4. 帧格式：4 字节小端长度 + JSON `{id,method,arguments}` → `{id,result}` / `{id,error}`。
 5. **管道对端消失核心即自行退出**，所以插件把管道服务器持有在模块级变量里（DSH 进程长驻保活）。
-   DSH 重启后核心会退出，下次 flclash_start 自动重新接管。
+   DSH 重启后核心会退出；v0.3.0 起由 autoRecover 在启动后自动检测并重新接管。
 
 ## 工具
 
@@ -43,13 +43,17 @@ DSH 宿主插件。当会话需要访问外网（google、github、X、youtube�
 - `testUrl`：验证用 URL，默认 `http://www.gstatic.com/generate_204`（须为 http://）
 - `restartOnStuck`：端口一直不通时是否重启一次 FlClash 并重试接管，默认 true
 - `launchGui`：启动时是否同时拉起 FlClash GUI 窗口，默认 true
+- `autoRecover`：DSH 启动约 4 秒后自检，若发现"系统代理已开但混合端口无人监听"的半开状态
+  （典型场景：DSH 重启杀掉了插件保活的核心），静默重新接管核心（不弹 GUI），默认 true
 
 ## 已知限制
 
 - DSH 的 `web_fetch`/`web_search`（Node undici）**不走** Windows 系统代理；开启系统代理后受益的是
   浏览器通道（用户 Chrome/Edge、DSH 浏览器）和其它应用。境外页面优先走浏览器通道；
   web_fetch 仍失败时如实报告，不要假装成功。
-- 无头接管的核心由 DSH 进程保活：**DSH 重启后核心退出**，需要再调用一次 flclash_start。
+- 无头接管的核心由 DSH 进程保活：**DSH 重启后核心退出**。v0.3.0 起 `autoRecover`（默认 true）会在
+  DSH 启动后自动检测半开状态（系统代理开着、7890 无人监听）并静默恢复；设为 false 则需手动
+  再调用一次 flclash_start。
 - 若用户手动打开 GUI 且 GUI 成功启动自己的核心（helper 的 last-wins 语义），核心归属会转移给
   GUI；插件在 7890 再次 down 时会重新接管。本机 GUI 白屏卡死，通常不会发生。
 - 系统代理是 FlClash 自己的开关管理的：若用户在 FlClash 界面里把"系统代理"关掉且核心重启，

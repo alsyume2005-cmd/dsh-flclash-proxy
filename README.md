@@ -50,11 +50,13 @@ see the table below to override them in the plugin settings page.
 | `testUrl` | `http://www.gstatic.com/generate_204` | Verification URL (must be http://) |
 | `restartOnStuck` | `true` | Restart FlClash once and retry the takeover if the port never comes up |
 | `launchGui` | `true` | Also launch the FlClash GUI window on start |
+| `autoRecover` | `true` | On DSH startup, if the system proxy is enabled but nothing serves the mixed port (half-open state — e.g. a DSH restart killed the held core), silently re-take over ~4 s after load |
 
 ## Limitations
 
-- The headless core is kept alive by the DSH process: **after a DSH restart the core exits**; call
-  `flclash_start` once more.
+- The headless core is kept alive by the DSH process: **after a DSH restart the core exits**. Since
+  v0.3.0 the plugin notices this half-open state (system proxy enabled, mixed port dead) shortly after
+  load and re-takes over silently (`autoRecover`, default `true`).
 - DSH's `web_fetch` / `web_search` (Node undici) do **not** honor the Windows system proxy; the system
   proxy benefits the browser lane (user Chrome/Edge, DSH browser) and other applications.
 - If the user opens the FlClash GUI and it successfully starts its own core, core ownership moves to
