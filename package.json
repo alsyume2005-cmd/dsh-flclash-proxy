@@ -1,0 +1,37 @@
+{
+  "name": "flclash-proxy",
+  "version": "0.2.1",
+  "private": true,
+  "type": "module",
+  "description": "DSH plugin: automatically launch FlClash and enable the Windows system proxy when overseas sites are needed — headless mihomo-core takeover via the FlClash helper service",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alsyume2005-cmd/dsh-flclash-proxy.git"
+  },
+  "homepage": "https://github.com/alsyume2005-cmd/dsh-flclash-proxy#readme",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "flclash",
+    "clash",
+    "mihomo",
+    "proxy",
+    "windows"
+  ],
+  "exports": {
+    ".": "./cordis.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "cordis.js",
+    "cordis.patch.yml",
+    "lib/**",
+    "locale/**",
+    "docs/**",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}

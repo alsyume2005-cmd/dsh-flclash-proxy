@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "FlClash 代理助手",
+    "description": "需要外网时自动启动 FlClash 并开启系统代理。",
+    "detail": "提供 flclash_start / flclash_status / flclash_stop / flclash_proxy 工具：启动 FlClash、等待混合端口、切换 Windows 系统代理并验证代理连通性。"
+  }
+}

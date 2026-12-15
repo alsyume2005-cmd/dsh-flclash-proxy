@@ -1,0 +1,4 @@
+- insert:
+    - id: flclash-proxy
+      name: flclash-proxy
+      config: {}

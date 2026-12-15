@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "FlClash proxy assistant",
+    "description": "Start FlClash and enable the Windows system proxy automatically when overseas sites are needed.",
+    "detail": "Tools flclash_start / flclash_status / flclash_stop / flclash_proxy: launch FlClash, wait for the mixed port, toggle the Windows system proxy, and verify proxy connectivity."
+  }
+}
